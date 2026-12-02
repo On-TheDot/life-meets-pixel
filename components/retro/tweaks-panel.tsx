@@ -61,11 +61,7 @@ export function TweaksPanel() {
       <button
         type="button"
         className="tweaks-btn"
-        onClick={() => {
-          sound.click();
-          setOpen((o) => !o);
-        }}
-        onMouseEnter={() => sound.hover()}
+        onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-controls="tweaks-panel"
       >
@@ -100,7 +96,6 @@ export function TweaksPanel() {
                     sound.select();
                     setPalette(p.id);
                   }}
-                  onMouseEnter={() => sound.hover()}
                   aria-pressed={palette === p.id}
                 >
                   {p.label}
@@ -115,10 +110,7 @@ export function TweaksPanel() {
               <button
                 type="button"
                 className={`tweaks__opt ${scanlines ? "is-on" : ""}`}
-                onClick={() => {
-                  sound.click();
-                  setScanlines(true);
-                }}
+                onClick={() => setScanlines(true)}
                 aria-pressed={scanlines}
               >
                 ON
@@ -126,10 +118,7 @@ export function TweaksPanel() {
               <button
                 type="button"
                 className={`tweaks__opt ${!scanlines ? "is-on" : ""}`}
-                onClick={() => {
-                  sound.click();
-                  setScanlines(false);
-                }}
+                onClick={() => setScanlines(false)}
                 aria-pressed={!scanlines}
               >
                 OFF
